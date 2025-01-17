@@ -1,4 +1,4 @@
-#!/usr/lib64/R/bin/Rscript
+#!/Library/Frameworks/R.framework/Resources/Rscript
 
 suppressPackageStartupMessages({
 library(ggplot2)
@@ -110,6 +110,7 @@ write.table(tbFinal,file=paste0(dirPath,"FinalTable.dist.csv"),row.names=F,sep="
 
 cat("Generating final pdf of figures")
 ggsave(paste0(dirPath,"FinalFigures.dist.pdf"), marrangeGrob(grobs = ggP , nrow=3, ncol=2), height=11, width=9)
+ggsave(paste0(dirPath,"FinalFigures.dist.png"), marrangeGrob(grobs = ggP , nrow=3, ncol=2), height=11, width=9)
 
 cat("\n\n * ----  Successfuly completed!  ---- *\n\n")
 
