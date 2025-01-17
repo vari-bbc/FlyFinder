@@ -168,7 +168,7 @@ if args.plateType=="1Panel":
           if DF.shape[0]==0 and DF.shape[1]==0:
                     DF=tDF
           else:
-                    DF=DF.append(tDF, ignore_index=True)
+                    DF=DF._append(tDF, ignore_index=True)
           print(DF.shape)
           print("\n")
         
@@ -250,7 +250,7 @@ if args.plateType=="4Panel":
                    if DF.shape[0]==0 and DF.shape[1]==0:
                          DF=tDF
                    else:
-                         DF=DF.append(tDF, ignore_index=True)
+                         DF=DF._append(tDF, ignore_index=True)
                    print("  "+str(DF.shape))
                  
                     ## Get fly areas from the labeled image
@@ -258,7 +258,7 @@ if args.plateType=="4Panel":
                    binary[imgLCopy > 250]=1
                    binary[imgLCopy <= 250]=0
                    binaryL=label(binary,background=0)
-                   binaryL=remove_small_objects(binaryL,10, connectivity=1,in_place=True) ## small object considered as noise in the labeled imageduring training = 10pxl
+                   binaryL=remove_small_objects(binaryL,10, connectivity=1) ## small object considered as noise in the labeled imageduring training = 10pxl
                    flyAreas=flyAreas+get_areas(binaryL)   
         
         
