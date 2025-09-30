@@ -177,7 +177,7 @@ if args.plateType=="1Panel":
           binary[imgLCopy > 250]=1
           binary[imgLCopy <= 250]=0
           binaryL=label(binary,background=0)
-          binaryL=remove_small_objects(binaryL,10, connectivity=1,in_place=True) ## small object considered as noise in the labeled imageduring training = 10pxl
+          binaryL=remove_small_objects(binaryL,10, connectivity=1) ## small object considered as noise in the labeled imageduring training = 10pxl
           flyAreas=flyAreas+get_areas(binaryL)   
 
 ## Training for a 4Panel image classifier
