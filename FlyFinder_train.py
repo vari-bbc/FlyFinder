@@ -68,7 +68,7 @@ parser.add_argument('--cropRight' , action='store', help='crop the right side of
 parser.add_argument('--cropTop'  , action='store', help='crop the top side of the input image with a given amount of pxl. Default=0.',type=int,required=True)
 parser.add_argument('--cropBottom', action='store', help='crop the bottom side of the input image with a given amount of pxl. Default=0.',type=int,required=True)
 parser.add_argument('--inPath', action='store', help='the path of directory containing labeled and unlebeld photos.',type=str,required=True)
-parser.add_argument('--extraTress', action='store_true', help='if you want to use ExtraTreesClassifier instead of RadomForest (default: False)')
+parser.add_argument('--extraTrees', action='store_true', help='if you want to use ExtraTreesClassifier instead of RadomForest (default: False)')
 args = parser.parse_args()
 
 print("\nTraining a random forest classifier for image segmentation (",args.plateType+" images) \n----------------------------------------------------------------------------------")
