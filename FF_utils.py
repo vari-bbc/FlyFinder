@@ -36,7 +36,7 @@ from skimage.feature import peak_local_max
 
 from skimage.measure import label, regionprops
 from sklearn.model_selection import train_test_split
-from sklearn.ensemble import RandomForestClassifier
+from sklearn.ensemble import RandomForestClassifier, ExtraTreesClassifier
 from sklearn import metrics
 from functools import partial
 

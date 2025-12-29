@@ -5,6 +5,7 @@ library(ggplot2)
 library(gridExtra)
 library(RColorBrewer)
 library(argparse)
+library(data.table)
 })
 
 parser <- ArgumentParser(description='Adding social distance measures')
@@ -20,9 +21,9 @@ if (!dir.exists(dirPath)){
 }
 
 if  (Sys.info()["sysname"]=="Windows"){
-        df<- read.table( file=paste0(dirPath,"//FinalTable.dist.csv"),header=T,sep="\t",stringsAsFactors = F)
+        df<- read.table( file=paste0(dirPath,"//FinalTable.dist.csv"),header=T,sep=",",stringsAsFactors = F)
 }else{
-        df- read.table( file=paste0(dirPath,"FinalTable.dist.csv"),header=T,sep="\t",stringsAsFactors = F)
+        df<- read.table( file=paste0(dirPath,"FinalTable.dist.csv"),header=T,sep=",",stringsAsFactors = F)
 }
 
 
