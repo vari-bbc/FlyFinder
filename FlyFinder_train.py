@@ -68,7 +68,7 @@ parser.add_argument('--cropRight' , action='store', help='crop the right side of
 parser.add_argument('--cropTop'  , action='store', help='crop the top side of the input image with a given amount of pxl. Default=0.',type=int,required=True)
 parser.add_argument('--cropBottom', action='store', help='crop the bottom side of the input image with a given amount of pxl. Default=0.',type=int,required=True)
 parser.add_argument('--inPath', action='store', help='the path of directory containing labeled and unlebeld photos.',type=str,required=True)
-
+parser.add_argument('--extraTrees', action='store_true', help='if you want to use ExtraTreesClassifier instead of RadomForest (default: False)')
 args = parser.parse_args()
 
 print("\nTraining a random forest classifier for image segmentation (",args.plateType+" images) \n----------------------------------------------------------------------------------")
@@ -168,7 +168,7 @@ if args.plateType=="1Panel":
           if DF.shape[0]==0 and DF.shape[1]==0:
                     DF=tDF
           else:
-                    DF=DF.append(tDF, ignore_index=True)
+                    DF=DF._append(tDF, ignore_index=True)
           print(DF.shape)
           print("\n")
         
@@ -177,7 +177,7 @@ if args.plateType=="1Panel":
           binary[imgLCopy > 250]=1
           binary[imgLCopy <= 250]=0
           binaryL=label(binary,background=0)
-          binaryL=remove_small_objects(binaryL,10, connectivity=1,in_place=True) ## small object considered as noise in the labeled imageduring training = 10pxl
+          binaryL=remove_small_objects(binaryL,10, connectivity=1) ## small object considered as noise in the labeled imageduring training = 10pxl
           flyAreas=flyAreas+get_areas(binaryL)   
 
 ## Training for a 4Panel image classifier
@@ -250,7 +250,7 @@ if args.plateType=="4Panel":
                    if DF.shape[0]==0 and DF.shape[1]==0:
                          DF=tDF
                    else:
-                         DF=DF.append(tDF, ignore_index=True)
+                         DF=DF._append(tDF, ignore_index=True)
                    print("  "+str(DF.shape))
                  
                     ## Get fly areas from the labeled image
@@ -258,7 +258,7 @@ if args.plateType=="4Panel":
                    binary[imgLCopy > 250]=1
                    binary[imgLCopy <= 250]=0
                    binaryL=label(binary,background=0)
-                   binaryL=remove_small_objects(binaryL,10, connectivity=1,in_place=True) ## small object considered as noise in the labeled imageduring training = 10pxl
+                   binaryL=remove_small_objects(binaryL,10, connectivity=1) ## small object considered as noise in the labeled imageduring training = 10pxl
                    flyAreas=flyAreas+get_areas(binaryL)   
         
         
@@ -279,7 +279,11 @@ X_train, X_test, Y_train, Y_test =train_test_split(X,Y,test_size=0.1,random_stat
 
 ## Train the Random Forest Algorithm
 print("Trainning the RandomForestClassifier, number of estimators = ",args.nEstimators,"\n")
-model=RandomForestClassifier(n_estimators=args.nEstimators, random_state=42)
+if args.extraTrees:
+      model=ExtraTreesClassifier(n_estimators=args.nEstimators,random_state=42,n_jobs=-1, max_depth=20,min_samples_leaf=4)
+else:
+      model=RandomForestClassifier(n_estimators=args.nEstimators, random_state=42,n_jobs=-1)
+
 model.fit(X_train, Y_train)
 
 ## Predidition 

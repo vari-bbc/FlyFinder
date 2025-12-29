@@ -36,7 +36,7 @@ from skimage.feature import peak_local_max
 
 from skimage.measure import label, regionprops
 from sklearn.model_selection import train_test_split
-from sklearn.ensemble import RandomForestClassifier
+from sklearn.ensemble import RandomForestClassifier, ExtraTreesClassifier
 from sklearn import metrics
 from functools import partial
 
@@ -482,7 +482,7 @@ def dyn_Segm_DW14(pname_, pname_F, fname_,panel_,imgO_, segmented_, maxFlyA_,min
     
     smallObj=minFlyA_ #-25##+- some pixels
     
-    binaryL=remove_small_objects(binaryL,smallObj, connectivity=1,in_place=True)
+    binaryL=remove_small_objects(binaryL,smallObj, connectivity=1)
     coors_,areas_,bbox_,fimgs_=get_prop(binaryL)     
     
     ## When no flye detected
@@ -628,7 +628,7 @@ def dyn_Segm_posproc(pname_,fname_,imgO_,imgGray_):
     
     ## Denoising the labeled images
     smallObj=20 
-    binaryL=remove_small_objects(binaryL,smallObj, connectivity=1,in_place=True)
+    binaryL=remove_small_objects(binaryL,smallObj, connectivity=1)
     coors,areas,bbox,img =get_prop(binaryL)       
     
     outNam=writeFlies_ps(pname_,fname_,imgO_,coors,areas)
