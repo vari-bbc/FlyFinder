@@ -26,14 +26,20 @@ if  (Sys.info()["sysname"]=="Windows"){
         df<- read.table( file=paste0(dirPath,"FinalTable.dist.csv"),header=T,sep=",",stringsAsFactors = F)
 }
 
+df<- read.table( file="FinalTable.dist.csv",header=T,sep=",",stringsAsFactors = F)
 
+df$sex <- ifelse(
+  grepl("female", df$condition, ignore.case = T),
+  "female",
+  ifelse(grepl("male", df$condition), "male", NA)
+)
 
 ## Number of flies per body length
 m.bl = sqrt(median(df$areas[df$sex == "male" & df$areas<200])/base::pi)*2
 f.bl = sqrt(median(df$areas[df$sex == "female"& df$areas<200])/base::pi)*2
 
 within.fx = function(id){
-  tmp = df[df$ID ==id,]
+  tmp = df[df$fly_no ==id,]
   
   tmp.d=as.matrix(dist(subset(tmp,select=c(x_coor,y_coor)),upper=T))
   bl = ifelse(tmp$sex[1] == "female",f.bl,m.bl)
@@ -47,7 +53,7 @@ within.fx = function(id){
   
 }
 
-df = rbindlist(lapply(unique(df$ID), function(x) within.fx(x)))
+df = rbindlist(lapply(unique(df$fly_no), function(x) within.fx(x)))
 
 df$av_clust = rowMeans(subset(df,select=c(dist1,dist2,dist3)),na.rm=T)
 
