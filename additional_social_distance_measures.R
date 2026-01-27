@@ -26,7 +26,6 @@ if  (Sys.info()["sysname"]=="Windows"){
         df<- read.table( file=paste0(dirPath,"FinalTable.dist.csv"),header=T,sep=",",stringsAsFactors = F)
 }
 
-df<- read.table( file="FinalTable.dist.csv",header=T,sep=",",stringsAsFactors = F)
 
 df$sex <- ifelse(
   grepl("female", df$condition, ignore.case = T),
